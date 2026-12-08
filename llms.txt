@@ -17,6 +17,7 @@ La primera llamada con el equipo de Oberon no tiene costo: sirve para conocer el
 - [Medir la capacidad de tu equipo: bienestar, registro de jornada y las 40 horas](https://www.oberontd.com/blog/capacidad-equipos-jornada-40-horas)
 - [Cómo medir el tiempo de una actividad: el principio R&R](https://www.oberontd.com/blog/medir-tiempos-principio-rr)
 - [Qué tarea automatizar primero: valor, preparación y facilidad](https://www.oberontd.com/blog/que-tarea-automatizar-primero)
+- [Cómo medir el ahorro después de automatizar](https://www.oberontd.com/blog/medir-ahorro-automatizacion)
 
 ## Preguntas frecuentes
 - [Preguntas frecuentes sobre servicios, diagnóstico de capacidad, jornada de 40 horas, Oberlens y cómo trabajamos](https://www.oberontd.com/#preguntas-frecuentes)
