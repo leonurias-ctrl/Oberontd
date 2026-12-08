@@ -82,7 +82,7 @@
   <div class="wrap">
     <a class="label" href="/blog/">Blog · Automatización e IA</a>
     <h1>Qué tarea automatizar primero: <em>valor</em>, preparación y facilidad</h1>
-    <div class="post-meta"><span>Por <b>León Urías</b></span><span>15 de diciembre de 2026</span><span>Lectura de 6 min</span></div>
+    <div class="post-meta"><span>Por <b>León Urías</b></span><span>15 de diciembre de 2026</span><span>Lectura de 8 min</span></div>
   </div>
 </header>
 
@@ -126,8 +126,51 @@
   <li>no hay <b>restricciones por datos sensibles</b> que impidan usar ciertas herramientas o procesar la información fuera de la empresa.</li>
 </ul>
 
+<h2>Cómo se calcula cada eje de 0 a 100</h2>
+<p>Los dos ejes de la matriz salen de lo que ya mediste y de las señales de la sección anterior. No hace falta adivinar ningún número: cada uno se arma con una fórmula fija.</p>
+<h3>Eje de valor</h3>
+<p>Combina las horas al mes (70 %) con lo que cuesta un error en esa tarea (30 %):</p>
+<div class="callout"><p><b>Valor</b> = 0.7 × puntaje de horas + 0.3 × puntaje de consecuencia</p></div>
+<p>El <b>puntaje de horas</b> sale de las horas al mes que calculaste arriba, con esta escala. Entre dos renglones se reparte en proporción: 30 horas, por ejemplo, quedan a la mitad entre 20 y 40, o sea 62.5 puntos.</p>
+<div class="tbl-wrap">
+<table class="post-table">
+  <thead><tr><th>Horas al mes</th><th>Puntaje de horas</th></tr></thead>
+  <tbody>
+    <tr><td>2 o menos</td><td>0</td></tr>
+    <tr><td>8</td><td>25</td></tr>
+    <tr><td>20</td><td>50</td></tr>
+    <tr><td>40</td><td>75</td></tr>
+    <tr><td>80 o más</td><td>100</td></tr>
+  </tbody>
+</table>
+</div>
+<p>El <b>puntaje de consecuencia</b> responde a «¿qué pasa si sale mal?»: poca cosa, 0; molestia o retraso, 50; multa, pérdida de dinero o de un cliente, 100.</p>
+<h3>Eje de facilidad</h3>
+<p>Combina qué tan preparado está el proceso (60 %) con qué tan fácil es técnicamente (40 %):</p>
+<div class="callout"><p><b>Facilidad</b> = 0.6 × preparación + 0.4 × facilidad técnica</p></div>
+<p>Cada uno es el promedio de varias preguntas, y cada pregunta vale 0, 50 o 100 puntos:</p>
+<div class="tbl-wrap">
+<table class="post-table">
+  <thead><tr><th>Pregunta</th><th>0 puntos</th><th>50 puntos</th><th>100 puntos</th></tr></thead>
+  <tbody>
+    <tr><td colspan="4"><b>Preparación</b> (promedio de 5)</td></tr>
+    <tr><td>¿Está documentado paso a paso?</td><td>No</td><td>En parte</td><td>Sí y al día</td></tr>
+    <tr><td>¿Cuántas decisiones requieren criterio de una persona?</td><td>Muchas</td><td>Algunas</td><td>Casi ninguna</td></tr>
+    <tr><td>¿Qué tanto varía el tiempo entre personas?</td><td>Más de 20 %</td><td>10 a 20 %</td><td>Menos de 10 %</td></tr>
+    <tr><td>¿Qué tan seguido hay excepciones?</td><td>Más de 1 de cada 5</td><td>Cerca de 1 de cada 10</td><td>Casi nunca</td></tr>
+    <tr><td>¿Qué tan seguido cambia la forma de hacerlo?</td><td>Cada mes</td><td>1 o 2 veces al año</td><td>Casi nunca</td></tr>
+    <tr><td colspan="4"><b>Facilidad técnica</b> (promedio de 3)</td></tr>
+    <tr><td>¿Cómo llega la información?</td><td>Papel, fotos o llamadas</td><td>Correos y PDF con formatos distintos</td><td>Digital con formato fijo</td></tr>
+    <tr><td>¿Cuántos sistemas o archivos se usan?</td><td>5 o más</td><td>3 o 4</td><td>1 o 2</td></tr>
+    <tr><td>¿Hay datos sensibles o restricciones de acceso?</td><td>Muchas</td><td>Algunas</td><td>Ninguna</td></tr>
+  </tbody>
+</table>
+</div>
+<p>La variación entre personas no se estima: sale de medir los tiempos de varias personas con el método R&amp;R. Las demás respuestas las da quien hace la tarea todos los días, no quien la supervisa.</p>
+<p><b>Ejemplo:</b> registrar facturas consume 44.8 horas al mes, que en la escala dan 78 puntos. Un error ahí puede costar dinero, así que la consecuencia vale 100. Valor = 0.7 × 78 + 0.3 × 100 = <b>85</b>. Si su preparación promedia 90 y su facilidad técnica 83, su facilidad es 0.6 × 90 + 0.4 × 83 = <b>87</b>.</p>
+
 <h2>La matriz valor × facilidad</h2>
-<p>Califica cada tarea de 0 a 100 en valor y en facilidad (estandarización y facilidad técnica juntas) y ubícala en la matriz. Usamos dos umbrales: <b>50 en valor</b> y <b>60 en facilidad</b>. Se exige más en facilidad porque una tarea mal preparada es la que más proyectos hunde.</p>
+<p>Con los dos puntajes, ubica cada tarea en la matriz. Usamos dos umbrales: <b>50 en valor</b> y <b>60 en facilidad</b>. Se exige más en facilidad porque una tarea mal preparada es la que más proyectos hunde.</p>
 <figure class="post-fig"><img src="/img/blog/automatizar-matriz-1600.webp" srcset="/img/blog/automatizar-matriz-960.webp 960w, /img/blog/automatizar-matriz-1600.webp 1600w" sizes="(max-width:900px) 100vw, 860px" width="1600" height="760" alt="Matriz de cuatro cuadrantes con el valor en el eje vertical y la facilidad en el horizontal: Automatiza ya, Estandariza primero, Gana rápido y Por ahora no" loading="lazy" decoding="async"><figcaption>Los umbrales son valor 50 y facilidad 60 (sobre 100): de ahí salen los cuatro cuadrantes.</figcaption></figure>
 <div class="tbl-wrap">
 <table class="post-table">
