@@ -497,3 +497,7 @@ footer{border-top:1px solid var(--line);background:rgba(7,10,30,.78);padding:cla
 .faq-more a:hover{text-decoration:underline;}
 .faq-note{margin-top:14px;font-size:.84rem;color:var(--text-3);}
 @media (max-width:600px){.faq-a{padding-right:0;}}
+/* Enlaces al Priorizador */
+.tile-tool{display:block;margin-top:8px;color:var(--gold-2);text-decoration:underline;text-underline-offset:3px;}
+.tool-cta{margin-top:18px;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(212,175,106,.08);border-radius:0 10px 10px 0;}
+.tool-cta a{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px;}
