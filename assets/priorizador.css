@@ -93,3 +93,10 @@
   .pz-badge{background:#B8923F;color:#fff;}
   .pz-matrix,.pz-table tr{break-inside:avoid;}
 }
+/* Cálculo en vivo */
+.pz-live{margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(212,175,106,.08);border:1px dashed var(--line-2);font-size:.88rem;color:var(--text-2);line-height:1.5;}
+.pz-live p{margin:0;}
+.pz-live p+p{margin-top:4px;}
+.pz-live b{color:var(--text);}
+.pz-falta{font-style:italic;opacity:.75;}
+.pz-live-q{margin-top:8px!important;padding-top:8px;border-top:1px solid var(--line-2);color:var(--text);}

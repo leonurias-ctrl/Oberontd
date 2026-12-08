@@ -96,8 +96,46 @@ function qField(pi, q) {
     }).join('') + '</div></fieldset>';
 }
 function group(pi, g, title) {
-  return '<div class="pz-grp"><h4>' + title + '</h4>' + Q.filter(function (q) { return q.g === g; }).map(function (q) { return qField(pi, q); }).join('') + '</div>';
+  return '<div class="pz-grp"><h4>' + title + '</h4>' + Q.filter(function (q) { return q.g === g; }).map(function (q) { return qField(pi, q); }).join('') + liveBox(pi, g) + '</div>';
 }
+function liveBox(pi, g) { return '<div class="pz-live" id="lv' + g + pi + '"></div>'; }
+/* Cálculo en vivo: muestra cada paso conforme se responde */
+function pts(p, id) { var q = Q.filter(function (x) { return x.id === id; })[0]; return typeof p.a[id] === 'number' ? q.o[p.a[id]][1] : null; }
+function promLive(p, ids) {
+  var v = ids.map(function (id) { return pts(p, id); });
+  var ok = v.filter(function (x) { return x !== null; });
+  return { txt: v.map(function (x) { return x === null ? '?' : nf(x); }).join(', '), val: ok.length === v.length ? prom(ok) : null, n: ok.length, t: v.length };
+}
+var R = function (s) { return '<b>' + s + '</b>'; };
+var FALTA = '<span class="pz-falta">falta responder</span>';
+function liveUpdate(pi) {
+  var p = S.procs[pi]; if (!p) return;
+  var costo = num(S.costo) || 0;
+  var ve = num(p.veces), mi = num(p.minutos), rt = pts(p, 'p3'), cs = pts(p, 'p4');
+  var h = null, sh = null, val = null, L = [];
+  if (ve && mi) {
+    var f = rt === null ? 1 : 1 + rt;
+    h = ve * mi / 60 * f;
+    L.push('Horas al mes = ' + nf(ve, 0) + ' × ' + nf(mi, 0) + ' min ÷ 60' + (rt === null ? ' × (1 + correcciones: ' + FALTA + ')' : ' × ' + nf(f, 2)) + ' = ' + R(nf(h, 1) + ' h') + (costo ? ' · ' + mx(h * costo) + ' al mes' : ''));
+    sh = Math.max(0, Math.min(100, puntajeHoras(h)));
+    L.push('Puntaje de horas (escala 2 h = 0 … 80 h = 100): ' + R(nf(sh)));
+  } else { L.push('Horas al mes = veces × minutos ÷ 60 × (1 + correcciones): ' + FALTA); }
+  L.push('Consecuencia de un error: ' + (cs === null ? FALTA : R(nf(cs))));
+  if (sh !== null && cs !== null && rt !== null) { val = 0.7 * sh + 0.3 * cs; L.push('Valor = 0.7 × ' + nf(sh) + ' + 0.3 × ' + nf(cs) + ' = ' + R(nf(val)) + ' de 100'); }
+  else { L.push('Valor = 0.7 × horas + 0.3 × consecuencia: ' + FALTA); }
+  var bv = $('lvv' + pi); if (bv) bv.innerHTML = L.map(function (x) { return '<p>' + x + '</p>'; }).join('');
+  var e = promLive(p, PREP), tc = promLive(p, TEC);
+  var be = $('lve' + pi); if (be) be.innerHTML = '<p>Preparación = promedio de (' + e.txt + ') = ' + (e.val === null ? FALTA + ' (' + e.n + ' de ' + e.t + ')' : R(nf(e.val))) + '</p>';
+  var fac = (e.val !== null && tc.val !== null) ? 0.6 * e.val + 0.4 * tc.val : null;
+  var T = ['<p>Facilidad técnica = promedio de (' + tc.txt + ') = ' + (tc.val === null ? FALTA + ' (' + tc.n + ' de ' + tc.t + ')' : R(nf(tc.val))) + '</p>'];
+  T.push('<p>Facilidad = 0.6 × preparación + 0.4 × técnica = ' + (fac === null ? FALTA : '0.6 × ' + nf(e.val) + ' + 0.4 × ' + nf(tc.val) + ' = ' + R(nf(fac)) + ' de 100') + '</p>');
+  if (val !== null && fac !== null) {
+    var c = cuadrante(val, fac);
+    T.push('<p class="pz-live-q">Valor ' + nf(val) + ' y facilidad ' + nf(fac) + ' → <span class="pz-q-' + c + '">' + QUAD[c].n + '</span>. ' + QUAD[c].t + '</p>');
+  }
+  var bt = $('lvt' + pi); if (bt) bt.innerHTML = T.join('');
+}
+function liveAll() { S.procs.forEach(function (p, i) { liveUpdate(i); }); }
 function procHtml(p, pi) {
   var n = pi + 1;
   return '<fieldset class="pz-proc" id="proc' + pi + '"><legend><span class="pz-num">' + n + '</span> Proceso ' + n + '</legend>' +
@@ -106,13 +144,14 @@ function procHtml(p, pi) {
     '<div class="pz-grp"><h4>Valor: cuánto cuesta hoy</h4><div class="pz-two">' +
     '<div class="pz-f"><label for="pv' + pi + '">¿Cuántas veces al mes se hace?</label><input class="pz-in" id="pv' + pi + '" type="number" min="0" step="any" inputmode="decimal" data-p="' + pi + '" data-f="veces" value="' + esc(p.veces) + '"></div>' +
     '<div class="pz-f"><label for="pm' + pi + '">¿Cuántos minutos toma cada vez?</label><input class="pz-in" id="pm' + pi + '" type="number" min="0" step="any" inputmode="decimal" data-p="' + pi + '" data-f="minutos" value="' + esc(p.minutos) + '"><a class="pz-link" href="/blog/medir-tiempos-principio-rr" target="_blank" rel="noopener">¿Cómo medirlo bien?</a></div></div>' +
-    Q.filter(function (q) { return q.g === 'v'; }).map(function (q) { return qField(pi, q); }).join('') + '</div>' +
+    Q.filter(function (q) { return q.g === 'v'; }).map(function (q) { return qField(pi, q); }).join('') + liveBox(pi, 'v') + '</div>' +
     group(pi, 'e', 'Preparación: qué tan ordenado está') + group(pi, 't', 'Facilidad técnica') + '</fieldset>';
 }
 function renderProcs() {
   $('pz-procs').innerHTML = S.procs.map(procHtml).join('');
   $('pz-add').disabled = S.procs.length >= MAX;
   $('pz-add').setAttribute('aria-disabled', S.procs.length >= MAX ? 'true' : 'false');
+  liveAll();
 }
 
 function completo(p) {
@@ -187,7 +226,7 @@ function renderResults() {
   }).join('');
   box.innerHTML = msgs +
     '<h3>Matriz de prioridad</h3><div class="pz-matrix">' + matriz(items) + '</div>' +
-    '<h3>Tabla por proceso, de mayor a menor prioridad</h3<p class="pz-swipe">Desliza la tabla hacia los lados para ver todas las columnas →</p>'+'<div class="pz-tablewrap" tabindex="0" role="region" aria-label="Tabla de resultados, se desplaza horizontalmente"><table class="pz-table"><thead><tr><th scope="col">Prioridad</th><th scope="col">Proceso</th><th scope="col">Horas/mes</th><th scope="col">Pesos/mes</th><th scope="col">Valor</th><th scope="col">Facilidad</th><th scope="col">Cuadrante</th><th scope="col">Ahorro estimado (50% a 80%)</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<h3>Tabla por proceso, de mayor a menor prioridad</h3><p class="pz-swipe">Desliza la tabla hacia los lados para ver todas las columnas →</p>'+'<div class="pz-tablewrap" tabindex="0" role="region" aria-label="Tabla de resultados, se desplaza horizontalmente"><table class="pz-table"><thead><tr><th scope="col">Prioridad</th><th scope="col">Proceso</th><th scope="col">Horas/mes</th><th scope="col">Pesos/mes</th><th scope="col">Valor</th><th scope="col">Facilidad</th><th scope="col">Cuadrante</th><th scope="col">Ahorro estimado (50% a 80%)</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
     '<h3>Qué hacer con cada uno</h3><ul class="pz-recs">' + recs + '</ul>' +
     '<p class="pz-note">Es una estimación para comparar procesos entre sí, no una cotización. Los pesos usan un costo de ' + mx(costo) + ' por hora y los ahorros suponen que se automatiza entre 50% y 80% del trabajo.</p>';
   box.hidden = false;
@@ -196,13 +235,13 @@ function renderResults() {
 document.addEventListener('DOMContentLoaded', function () {
   $('pz-costo').value = S.costo;
   renderProcs();
-  $('pz-costo').addEventListener('input', function (e) { S.costo = e.target.value; save(); });
+  $('pz-costo').addEventListener('input', function (e) { S.costo = e.target.value; save(); liveAll(); });
   $('pz-procs').addEventListener('input', function (e) {
     var t = e.target, p = S.procs[+t.getAttribute('data-p')];
     if (!p) return;
     if (t.type === 'radio') { p.a[t.getAttribute('data-q')] = +t.value; }
     else { p[t.getAttribute('data-f')] = t.value; }
-    save();
+    save(); liveUpdate(+t.getAttribute('data-p'));
   });
   $('pz-procs').addEventListener('click', function (e) {
     var b = e.target.closest('[data-del]');
