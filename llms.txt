@@ -10,11 +10,13 @@ La primera llamada con el equipo de Oberon no tiene costo: sirve para conocer el
 
 ## Herramientas y productos
 - [Diagnóstico de Capacidad Operativa](https://www.oberontd.com/diagnostico): herramienta gratuita (unos 10 minutos, sin registro, en español, inglés y portugués) que calcula la capacidad real de un equipo, su saturación, picos por semana y día, y qué parte de la carga se puede automatizar.
+- [Priorizador de automatización](https://www.oberontd.com/priorizador): herramienta gratuita, sin registro, que compara hasta 5 procesos por valor (horas y pesos al mes), preparación y facilidad técnica, y los coloca en una matriz para decidir cuál automatizar primero. Incluye hoja de trabajo en PDF: https://www.oberontd.com/descargas/priorizador-automatizacion.pdf
 - [Oberlens](https://www.oberontd.com/soluciones): sistema para ópticas con consultas clínicas, receta en PDF, citas en línea, punto de venta, laboratorio, inventario y finanzas por sucursal. Sitio propio: https://oberlens.com
 
 ## Artículos
 - [Medir la capacidad de tu equipo: bienestar, registro de jornada y las 40 horas](https://www.oberontd.com/blog/capacidad-equipos-jornada-40-horas)
 - [Cómo medir el tiempo de una actividad: el principio R&R](https://www.oberontd.com/blog/medir-tiempos-principio-rr)
+- [Qué tarea automatizar primero: valor, preparación y facilidad](https://www.oberontd.com/blog/que-tarea-automatizar-primero)
 
 ## Preguntas frecuentes
 - [Preguntas frecuentes sobre servicios, diagnóstico de capacidad, jornada de 40 horas, Oberlens y cómo trabajamos](https://www.oberontd.com/#preguntas-frecuentes)
