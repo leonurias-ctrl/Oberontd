@@ -6,7 +6,7 @@ es: {
   heroLabel:'Herramienta gratuita',
   heroTitle:'Diagnóstico de <em>Capacidad Operativa</em>',
   whatTitle:'¿Qué es el Diagnóstico de Capacidad Operativa?',
-  whatText:'Es una herramienta gratuita de Oberon que compara la carga de trabajo de tu equipo contra las horas que realmente tiene disponibles. Capturas la jornada y tus procesos administrativos (tiempo, frecuencia, herramientas y número de pasos) y obtienes al momento un diagnóstico, sin descargar nada ni crear una cuenta.',
+  whatText:'Es una herramienta gratuita de Oberon que compara la carga de trabajo de tu equipo contra su capacidad instalada: las horas que realmente tiene disponibles. Capturas la jornada y tus procesos administrativos (tiempo, frecuencia, herramientas y número de pasos) y obtienes al momento un diagnóstico, sin descargar nada ni crear una cuenta.',
   whatGet:'Lo que obtienes',
   f1t:'Capacidad real', f1d:'Las horas disponibles de tu equipo, ya sin comida, descansos, feriados ni vacaciones.',
   f2t:'Nivel de saturación', f2d:'Si tu equipo tiene margen, está al límite o sobresaturado, y cuántas personas requiere la carga.',
